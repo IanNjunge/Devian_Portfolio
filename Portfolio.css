@@ -1,0 +1,46 @@
+@font-face {
+    font-family: 'DSEG14';
+    src: url('assets/fonts/DSEG14Classic-Bold.woff2')format('woff2');
+}
+
+
+body {
+  margin: 0;
+  height: 100vh;
+  color: #f3f1f1;
+   background-image: url('assets/pics/wolfgang-weiser-QGlVNoOSFVk-unsplash.jpg');
+  background-size: cover;        /* scales image to cover entire element */
+  background-position: center;   /* centers the image */
+  background-repeat: no-repeat;  /* prevents tiling */
+  background-attachment: fixed;  /* optional: parallax-like fixed scroll */
+}
+
+h1{
+  font-family: 'DSEG14', monospace;
+  color: #fafafa;
+  font-size: 2em;
+}
+
+h2{
+  font-family: 'DSEG14', monospace;
+  color: #fafafa;
+  font-size: 1.0em;
+}
+
+.clickme-button {
+  color: #000000;
+  font-size: 1.0em;
+  text-decoration: none; /* removes underline from link */
+}
+
+
+/* centering the main div */
+.container{
+  display: flex;
+  flex-direction: column; /* stack children top-to-bottom */
+  justify-content: center;
+  align-items: center;
+  height: 100vh;
+  text-align: center; /* center text horizontally inside each element */
+}
+
