@@ -3,37 +3,6 @@
     src: url('assets/fonts/DSEG14Classic-Bold.woff2')format('woff2');
 }
 
-
-body {
-  margin: 0;
-  height: 100vh;
-  color: #f3f1f1;
-   background-image: url('assets/pics/wolfgang-weiser-QGlVNoOSFVk-unsplash.jpg');
-  background-size: cover;        /* scales image to cover entire element */
-  background-position: center;   /* centers the image */
-  background-repeat: no-repeat;  /* prevents tiling */
-  background-attachment: fixed;  /* optional: parallax-like fixed scroll */
-}
-
-h1{
-  font-family: 'DSEG14', monospace;
-  color: #fafafa;
-  font-size: 2em;
-}
-
-h2{
-  font-family: 'DSEG14', monospace;
-  color: #fafafa;
-  font-size: 1.0em;
-}
-
-.clickme-button {
-  color: #000000;
-  font-size: 1.0em;
-  text-decoration: none; /* removes underline from link */
-}
-
-
 /* centering the main div */
 .container{
   display: flex;
@@ -42,5 +11,83 @@ h2{
   align-items: center;
   height: 100vh;
   text-align: center; /* center text horizontally inside each element */
+  gap: 1.5rem; /* space between elements */
 }
 
+body {
+  margin: 0;
+  height: 100vh;
+  color: #f3f1f1;
+  background-color: #0a0a0a;
+
+}
+
+h1{
+  font-family: 'DSEG14', monospace;
+  font-size: clamp(3rem, 8vw, 6rem); /* huge responsive font size */
+  letter-spacing: 0.05em; /* slight spacing between letters */
+  margin: 0; /* removes default margin */
+  color: #efefef; /* white color for h1 */
+  overflow: hidden;
+  white-space: nowrap;
+  border-right: 0.15em solid white;   /* the "cursor" */
+  width: 0;
+  animation: 
+    typing 2s steps(6, end) forwards,
+    blink 0.75s step-end infinite;
+}
+
+@keyframes typing {
+  from { width: 0; }
+  to { width: 6ch; }         /* 6ch = width of 6 characters, matches "Devian" */
+}
+
+@keyframes blink {
+  50% { border-color: transparent; }
+}
+
+h2{
+  font-family: 'DSEG14', monospace;
+  color: rgba(208, 205, 205, 0.6); /* dimmer than h1, sits back visually */
+  font-size: 1.1em;
+  letter-spacing: 0.4em; /* more spacing for smaller text */
+  font-weight: 400; /* lighter weight for smaller text */
+  text-transform: uppercase; /* makes text all caps */
+  margin: 0; /* removes default margin */
+}
+
+p {
+  font-family: 'Georgia', serif; 
+  font-size: 1rem;
+  line-height: 1.6;
+  color: rgba(255, 255, 255, 0.8);
+  max-width: 500px;                     /* keeps paragraphs from stretching too wide */
+  margin: 0;
+  
+}
+
+.clickme-button {
+  color: #000000;
+  font-size: 1.0em;
+  text-decoration: none; /* removes underline from link */
+}
+
+.sound-toggle {
+position: fixed;
+bottom: 1.5rem;
+right: 1.5rem;
+background: rgba(255, 255, 255, 0.1);
+color: #f3f1f1;
+border: 1px solid rgba(255, 255, 255, 0.2);
+padding: 0.5rem 1rem;
+border-radius: 2rem;
+font-family: monospace;
+font-size: 0.85rem;
+cursor: pointer;
+z-index: 9999;
+transition: background 0.2s ease;
+}
+
+.sound-toggle:hover {
+  background: rgb(175, 175, 175);
+}
