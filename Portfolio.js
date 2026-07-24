@@ -24,6 +24,23 @@ isPlaying = !isPlaying;
 // Play sound on button click
 soundToggle.addEventListener('click', toggleSound); 
 
+//Seamless looping logic for ambient sound
+const fadeTime = 0.8;
+const normalVolume = 0.3;
+
+ambientSound.addEventListener('timeupdate', () => {
+    const timeLeft = ambientSound.duration -ambientSound.currentTime;
+    if (timeLeft <= fadeTime) {
+        ambientSound.volume = Math.max(normalVolume * (timeLeft / fadeTime), 0);
+    }
+});
+    ambientSound.addEventListener('ended', () => {
+    ambientSound.currentTime = 0;
+    ambientSound.volume = normalVolume;
+    ambientSound.play();
+});
+
+
 //VISUAL EFFECTS
 // Ambient cursor glow logic
 const cursorGlow = document.querySelector('.cursor-glow');
@@ -34,12 +51,4 @@ document.addEventListener('mousemove', (e) => {
     cursorGlow.style.top = `${e.clientY}px`;
 })
 
-
-
-
-
-
 });
-
-
-
