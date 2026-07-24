@@ -30,14 +30,16 @@ const normalVolume = 0.3;
 
 ambientSound.addEventListener('timeupdate', () => {
     const timeLeft = ambientSound.duration -ambientSound.currentTime;
+
     if (timeLeft <= fadeTime) {
         ambientSound.volume = Math.max(normalVolume * (timeLeft / fadeTime), 0);
     }
-});
-    ambientSound.addEventListener('ended', () => {
-    ambientSound.currentTime = 0;
-    ambientSound.volume = normalVolume;
-    ambientSound.play();
+
+     // Fade back in as we move away from the start
+    if (ambientSound.currentTime <= fadeTime) {
+        ambientSound.volume = 
+        Math.min(normalVolume * (ambientSound.currentTime / fadeTime), normalVolume);
+    }
 });
 
 
