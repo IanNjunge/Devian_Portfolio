@@ -70,6 +70,16 @@ p {
   color: #000000;
   font-size: 1.0em;
   text-decoration: none; /* removes underline from link */
+  background: rgba(255, 255, 255, 0.1);
+  color: #f3f1f1;
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  padding: 0.5rem 1rem;
+  border-radius: 2rem;
+  font-family: monospace;
+  font-size: 0.85rem;
+  cursor: pointer;
+  z-index: 9999;
+  transition: background 0.2s ease;
 }
 
 .sound-toggle {
@@ -90,4 +100,18 @@ transition: background 0.2s ease;
 
 .sound-toggle:hover {
   background: rgb(175, 175, 175);
+}
+
+.cursor-glow {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 400px;
+  height: 400px;
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(255, 255, 255, 0.15) 0%, transparent 70%);
+  pointer-events: none;
+  transform: transalate(-50%, -50%);
+  z-index: 9999;
+  /*transition: transform 0.1s ease-out; */
 }
